@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mk web</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-image: url("pexels-tahir-shaw-50609-205410.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        .box {
+            width: 250px;
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            margin: 100px auto;
+            border: 1px solid black;
+        }
+
+        input, button {
+            width: 100%;
+            margin: 5px 0;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <div id="login">
+        <h3>Login</h3>
+        <input type="email" id="lEmail" placeholder="Email">
+        <input type="password" id="lPass" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p><a onclick="showSignup()">Sign Up</a></p>
+    </div>
+    <div id="signup" style="display:none;">
+        <h3>Sign Up</h3>
+        <input type="email" id="sEmail" placeholder="Email">
+        <input type="password" id="sPass" placeholder="Password">
+        <input type="password" id="cPass" placeholder="Confirm Password">
+        <button onclick="signup()">Sign Up</button>
+        <p><a onclick="showLogin()">Login</a></p>
+    </div>
+
+</div>
+
+<script>
+    function showSignup() {
+        login.style.display = "none";
+        signup.style.display = "block";
+    }
+
+    function showLogin() {
+        signup.style.display = "none";
+        login.style.display = "block";
+    }
+
+    function login() {
+        alert("Login clicked");
+    }
+
+    function signup() {
+        if (sPass.value == cPass.value)
+            alert("Sign Up Successful");
+        else
+            alert("Passwords do not match");
+    }
+</script>
+
+</body>
+</html>
